@@ -61,10 +61,10 @@ module.exports = async (req, res) => {
     if (!telegramResponse.ok || !result.ok) {
       console.error("Telegram error:", result);
 
-      return res.status(502).json({
-        success: false,
-        message: "Telegram не принял сообщение"
-      });
+     return res.status(502).json({
+  success: false,
+  message: "Telegram: " + (result.description || "Неизвестная ошибка")
+});
     }
 
     // Успешная отправка
