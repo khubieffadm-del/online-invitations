@@ -472,30 +472,7 @@
   <!-- ПЕРВЫЙ ЭКРАН -->
   <section class="hero">
     <p>Самый лучший день в нашей жизни!</p>
-    <h1>Иван & Иванна</h1>
-    <p>12 августа 2027 года</p>
-
-    <button class="invite-button" onclick="document.getElementById('welcome').scrollIntoView({behavior:'smooth'})">
-      <svg xmlns="http://www.w3.org/2000/svg"
-        fill="none" viewBox="0 0 24 24"
-        stroke-width="1.5" stroke="currentColor">
-        <path stroke-linecap="round"
-          stroke-linejoin="round"
-          d="M4.5 12h15m0 0l-6.75-6.75M19.5 12l-6.75 6.75">
-        </path>
-      </svg>
-      <span class="invite-button-text">Открыть</span>
-    </button>
-  </section>
-
-  <!-- ПРИВЕТСТВИЕ -->
-  <section class="section" id="welcome">
-    <h2>Дорогие гости!</h2>
-    <p>
-      В нашей жизни состоится особенное событие —
-      день рождения нашей семьи.
-      Мы будем счастливы разделить этот момент с вами!
-    </p>
+    <h1>Иван & Иванна
   </section>
 
 
@@ -669,6 +646,157 @@
   </a>
 
 </section>
+
+<!-- ФОРМА ПОДТВЕРЖДЕНИЯ ПРИСУТСТВИЯ -->
+<section id="rsvp" class="rsvp-section">
+  <div class="rsvp-container">
+    <div class="rsvp-decoration">✦</div>
+
+    <h2>Будем рады видеть вас!</h2>
+    <p class="rsvp-subtitle">
+      Пожалуйста, подтвердите своё присутствие
+    </p>
+
+    <form id="rsvpForm">
+      <label for="guestName">Ваше имя и фамилия</label>
+      <input
+        type="text"
+        id="guestName"
+        name="name"
+        placeholder="Введите ваше имя"
+        required
+      >
+
+      <label>Сможете ли вы прийти?</label>
+
+      <div class="rsvp-options">
+        <label class="rsvp-option">
+          <input type="radio" name="attendance" value="Приду" required>
+          <span>С удовольствием приду!</span>
+        </label>
+
+        <label class="rsvp-option">
+          <input type="radio" name="attendance" value="Не смогу прийти">
+          <span>К сожалению, не смогу</span>
+        </label>
+      </div>
+
+      <div id="guestCountWrap">
+        <label for="guestCount">Количество гостей</label>
+        <select id="guestCount" name="guestCount">
+          <option value="1">1 человек</option>
+          <option value="2">2 человека</option>
+          <option value="3">3 человека</option>
+          <option value="4">4 человека</option>
+        </select>
+      </div>
+
+      <label for="guestComment">Комментарий (необязательно)</label>
+      <textarea
+        id="guestComment"
+        name="comment"
+        placeholder="Напишите пожелание..."
+        rows="3"
+      ></textarea>
+
+      <button type="submit" id="rsvpSubmit">
+        Отправить ответ
+      </button>
+
+      <p id="rsvpMessage" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<style>
+.rsvp-section {
+  padding: 75px 20px;
+  background: #f8f5ef;
+  color: #514638;
+  text-align: center;
+}
+
+.rsvp-container {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.rsvp-decoration {
+  color: #b69a67;
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.rsvp-section h2 {
+  font-size: 30px;
+  font-weight: normal;
+  margin-bottom: 12px;
+}
+
+.rsvp-subtitle {
+  color: #897e6d;
+  margin-bottom: 35px;
+}
+
+#rsvpForm {
+  text-align: left;
+}
+
+#rsvpForm > label {
+  display: block;
+  margin: 20px 0 9px;
+  font-size: 14px;
+}
+
+#rsvpForm input[type="text"],
+#rsvpForm select,
+#rsvpForm textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d8cdbb;
+  border-radius: 5px;
+  background: #fffdfa;
+  color: #514638;
+  font: inherit;
+}
+
+.rsvp-options {
+  display: grid;
+  gap: 10px;
+}
+
+.rsvp-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px;
+  border: 1px solid #d8cdbb;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.rsvp-option input {
+  accent-color: #9c8050;
+}
+
+#rsvpSubmit {
+  width: 100%;
+  margin-top: 25px;
+  padding: 16px;
+  border: none;
+  border-radius: 5px;
+  background: #9c8050;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+#rsvpMessage {
+  text-align: center;
+  margin-top: 15px;
+}
+</style>
 
  <script>
     const weddingDate = new Date("2027-08-20T15:00:00").getTime();
