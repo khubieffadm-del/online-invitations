@@ -657,7 +657,7 @@
       Пожалуйста, подтвердите своё присутствие
     </p>
 
-    <form id="rsvpForm">
+    <form id="rsvpForm" action="javascript:void(0);" method="post">
       <label for="guestName">Ваше имя и фамилия</label>
       <input
         type="text"
@@ -799,6 +799,74 @@
 </style>
 
  <script>
+
+
+// ===== ОТПРАВКА RSVP В TELEGRAM =====
+
+const rsvpForm = document.getElementById("rsvpForm");
+const rsvpMessage = document.getElementById("rsvpMessage");
+const rsvpButton = document.getElementById("rsvpSubmit");
+const guestCountWrap = document.getElementById("guestCountWrap");
+
+if (rsvpForm) {
+
+  // Скрываем количество гостей, если человек не придёт
+  rsvpForm.addEventListener("change", function (event) {
+    if (event.target.name === "attendance") {
+      guestCountWrap.hidden = event.target.value !== "Приду";
+    }
+  });
+
+  // Отправляем ответ
+  rsvpForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const formData = new FormData(rsvpForm);
+
+    const data = {
+      name: formData.get("name"),
+      attendance: formData.get("attendance"),
+      guestCount: formData.get("guestCount"),
+      comment: formData.get("comment")
+    };
+
+    rsvpButton.disabled = true;
+    rsvpButton.textContent = "Отправляем...";
+    rsvpMessage.textContent = "";
+
+    try {
+      const response = await fetch("/api/rsvp", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Ошибка отправки");
+      }
+
+      rsvpMessage.textContent = "Спасибо! Ваш ответ отправлен ❤️";
+      rsvpForm.reset();
+      guestCountWrap.hidden = false;
+
+    } catch (error) {
+      rsvpMessage.textContent =
+        "Не удалось отправить ответ. Попробуйте ещё раз.";
+
+      console.error(error);
+
+    } finally {
+      rsvpButton.disabled = false;
+      rsvpButton.textContent = "Отправить ответ";
+    }
+  });
+}
+
+
     const weddingDate = new Date("2027-08-20T15:00:00").getTime();
 
     function updateCountdown() {
