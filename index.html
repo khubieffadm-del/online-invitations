@@ -1,0 +1,722 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Наша свадьба</title> 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+  font-family: 'Montserrat', sans-serif;
+  color: #51483f;
+  background: #f8f5f0;
+}
+
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(0,0,0,.4), rgba(0,0,0,.4)),
+        url("images/wedding.jpg") center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      padding: 30px 20px;
+    }
+
+   .hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 8vw, 90px);
+  font-weight: 400;
+  margin: 20px 0;
+  letter-spacing: 2px;
+
+    }
+
+    .hero p {
+      font-size: 20px;
+    }
+
+    .invite-button {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      background: transparent;
+      color: white;
+      width: 8.5em;
+      height: 2.9em;
+      border: #fff 0.2em solid;
+      border-radius: 11px;
+      transition: all .6s ease;
+      cursor: pointer;
+      margin-top: 25px;
+      font-family: inherit;
+      font-size: 16px;
+    }
+
+    .invite-button:hover {
+      background: #85d6027d;
+    }
+
+    .invite-button svg {
+      width: 1.6em;
+      height: 1.6em;
+      position: absolute;
+      left: .5em;
+      transition: all .6s ease;
+    }
+
+    .invite-button:hover svg {
+      transform: translateX(5px);
+    }
+
+    .invite-button-text {
+      margin: 0 1.1em 0 2.5em;
+    }
+
+    .section {
+      padding: 90px 20px;
+      text-align: center;
+    }
+
+    .section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 46px;
+  font-weight: 400;
+  margin-bottom: 25px;
+  color: #88745d;
+}
+
+    .section p {
+      font-size: 18px;
+      line-height: 1.8;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .program {
+      background: #f0ebe4;
+    }
+
+    .program-item {
+      margin: 25px auto;
+      max-width: 400px;
+    }
+
+    .program-item h3 {
+      font-size: 22px;
+      font-weight: normal;
+      margin-bottom: 8px;
+    }
+
+    .place {
+      background: #fff;
+    }
+
+    .rsvp {
+      background: #e9e1d7;
+    }
+
+    @media (max-width: 600px) {
+      .section {
+        padding: 65px 20px;
+      }
+    }
+.section {
+  animation: sectionAppear 1.2s ease both;
+}
+
+@keyframes sectionAppear {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ФОТОГАЛЕРЕЯ */
+
+.gallery {
+  background: #f8f5f0;
+}
+
+.gallery-description {
+  margin-bottom: 40px !important;
+  color: #8d8174;
+}
+
+.gallery-grid {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.gallery-item {
+  overflow: hidden;
+  border-radius: 4px;
+  height: 350px;
+}
+
+.gallery-item:first-child {
+  grid-column: span 2;
+  height: 450px;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.06);
+}
+
+/* АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНА */
+
+@media (max-width: 600px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .gallery-item,
+  .gallery-item:first-child {
+    grid-column: span 1;
+    height: 280px;
+  }
+}
+
+/* ОБРАТНЫЙ ОТСЧЁТ */
+
+.countdown-section {
+  background: #eee8df;
+  padding: 100px 20px;
+}
+
+.countdown-subtitle {
+  font-size: 14px !important;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #95816b;
+  margin-bottom: 15px !important;
+}
+
+.countdown-section h2 {
+  margin-bottom: 45px;
+}
+
+.countdown-grid {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.countdown-item {
+  width: 130px;
+  padding: 25px 10px;
+  background: #faf8f5;
+  border: 1px solid #d8cbb9;
+  border-radius: 4px;
+}
+
+.countdown-item span {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  color: #88745d;
+}
+
+.countdown-item p {
+  font-size: 13px;
+  color: #95816b;
+  margin-top: 5px;
+}
+
+.countdown-footer {
+  margin-top: 35px !important;
+  font-size: 15px !important;
+  color: #88745d;
+}
+
+@media (max-width: 600px) {
+  .countdown-grid {
+    gap: 10px;
+  }
+
+  .countdown-item {
+    width: calc(50% - 10px);
+    padding: 20px 5px;
+  }
+
+  .countdown-item span {
+    font-size: 40px;
+  }
+}
+
+/* ПРОГРАММА СВАДЕБНОГО ДНЯ */
+
+.wedding-program {
+  background: #f8f5f0;
+  padding: 100px 20px;
+}
+
+.program-subtitle {
+  color: #a18b70;
+  font-size: 13px !important;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 15px !important;
+}
+
+.program-intro {
+  color: #887e72;
+  margin-bottom: 55px !important;
+}
+
+.timeline {
+  max-width: 650px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 75px 24px 1fr;
+  gap: 18px;
+  min-height: 125px;
+  position: relative;
+}
+
+.timeline-time {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  color: #9a8060;
+  padding-top: 2px;
+}
+
+.timeline-dot {
+  width: 13px;
+  height: 13px;
+  background: #a88d6b;
+  border: 3px solid #f8f5f0;
+  outline: 1px solid #a88d6b;
+  border-radius: 50%;
+  position: relative;
+  z-index: 1;
+  margin-top: 8px;
+}
+
+.timeline-item:not(:last-child) .timeline-dot::after {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 110px;
+  background: #d7c8b5;
+  top: 10px;
+  left: 3px;
+}
+
+.timeline-content {
+  padding-bottom: 30px;
+}
+
+.timeline-content h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  font-weight: 500;
+  color: #685744;
+  margin-bottom: 8px;
+}
+
+.timeline-content p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #8d8174;
+}
+
+@media (max-width: 600px) {
+  .wedding-program {
+    padding: 70px 20px;
+  }
+
+  .timeline-item {
+    grid-template-columns: 55px 20px 1fr;
+    gap: 12px;
+  }
+
+  .timeline-time {
+    font-size: 21px;
+  }
+
+  .timeline-content h3 {
+    font-size: 23px;
+  }
+
+  .timeline-content p {
+    font-size: 13px;
+  }
+}
+
+/* МЕСТО ПРОВЕДЕНИЯ */
+
+.wedding-place {
+  background: #eee8df;
+  padding: 100px 20px;
+}
+
+.place-subtitle {
+  color: #a18b70;
+  font-size: 13px !important;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 15px !important;
+}
+
+.place-info {
+  margin-bottom: 35px;
+}
+
+.place-info h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 500;
+  color: #685744;
+  margin-bottom: 12px;
+}
+
+.place-info p {
+  color: #887e72;
+}
+
+.place-note {
+  margin-top: 12px !important;
+  font-size: 14px !important;
+}
+
+.map-container {
+  max-width: 850px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 5px;
+  border: 5px solid #faf8f5;
+  box-shadow: 0 10px 30px rgba(0,0,0,.08);
+}
+
+.map-container iframe {
+  display: block;
+}
+
+.route-button {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 15px 35px;
+  border: 1px solid #a88d6b;
+  color: #79664f;
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 1px;
+  transition: all .4s ease;
+}
+
+.route-button:hover {
+  background: #a88d6b;
+  color: white;
+}
+
+@media (max-width: 600px) {
+  .wedding-place {
+    padding: 70px 20px;
+  }
+
+  .map-container iframe {
+    height: 280px;
+  }
+
+  .place-info h3 {
+    font-size: 26px;
+  }
+}
+
+  </style>
+</head>
+<audio id="weddingMusic" loop preload="auto">
+    <source src="music/wedding-music.mp3" type="audio/mpeg">
+</audio>
+<body>
+
+  <!-- ПЕРВЫЙ ЭКРАН -->
+  <section class="hero">
+    <p>Самый лучший день в нашей жизни!</p>
+    <h1>Иван & Иванна</h1>
+    <p>12 августа 2027 года</p>
+
+    <button class="invite-button" onclick="document.getElementById('welcome').scrollIntoView({behavior:'smooth'})">
+      <svg xmlns="http://www.w3.org/2000/svg"
+        fill="none" viewBox="0 0 24 24"
+        stroke-width="1.5" stroke="currentColor">
+        <path stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M4.5 12h15m0 0l-6.75-6.75M19.5 12l-6.75 6.75">
+        </path>
+      </svg>
+      <span class="invite-button-text">Открыть</span>
+    </button>
+  </section>
+
+  <!-- ПРИВЕТСТВИЕ -->
+  <section class="section" id="welcome">
+    <h2>Дорогие гости!</h2>
+    <p>
+      В нашей жизни состоится особенное событие —
+      день рождения нашей семьи.
+      Мы будем счастливы разделить этот момент с вами!
+    </p>
+  </section>
+
+
+<!-- ОБРАТНЫЙ ОТСЧЁТ -->
+<section class="section countdown-section">
+
+  <p class="countdown-subtitle">Совсем скоро наступит</p>
+
+  <h2>Наш особенный день</h2>
+
+  <div class="countdown-grid">
+
+    <div class="countdown-item">
+      <span id="days">00</span>
+      <p>Дней</p>
+    </div>
+
+    <div class="countdown-item">
+      <span id="hours">00</span>
+      <p>Часов</p>
+    </div>
+
+    <div class="countdown-item">
+      <span id="minutes">00</span>
+      <p>Минут</p>
+    </div>
+
+    <div class="countdown-item">
+      <span id="seconds">00</span>
+      <p>Секунд</p>
+    </div>
+
+  </div>
+
+  <p class="countdown-footer">
+    С нетерпением ждём встречи с вами!
+  </p>
+
+</section>
+
+
+  <!-- ПРОГРАММА -->
+  <section class="section">
+    
+<!-- ФОТОГАЛЕРЕЯ -->
+<section class="section gallery">
+  <h2>Наша история</h2>
+
+  <p class="gallery-description">
+    Несколько мгновений нашей любви
+  </p>
+
+  <div class="gallery-grid">
+
+    <div class="gallery-item">
+      <img src="images/photo1.jpg" alt="Фото молодожёнов">
+    </div>
+
+    <div class="gallery-item">
+      <img src="images/photo2.jpg" alt="Фото молодожёнов">
+    </div>
+
+    <div class="gallery-item">
+      <img src="images/photo3.jpg" alt="Фото молодожёнов">
+    </div>
+
+  </div>
+</section>
+    
+<!-- ПРОГРАММА СВАДЕБНОГО ДНЯ -->
+
+<section class="section wedding-program">
+
+  <p class="program-subtitle">20 августа 2027</p>
+
+  <h2>Программа дня</h2>
+
+  <p class="program-intro">
+    Мы подготовили для вас особенный день.
+    Будем рады разделить каждое мгновение вместе!
+  </p>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-time">15:00</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h3>Сбор гостей</h3>
+        <p>Встречаемся, знакомимся и настраиваемся на праздник.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-time">16:00</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h3>Свадебная церемония</h3>
+        <p>Самый трогательный момент нашей истории.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-time">17:00</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h3>Праздничный ужин</h3>
+        <p>Вкусные блюда, тёплые слова и счастливые улыбки.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-time">19:00</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h3>Танцы и веселье</h3>
+        <p>Музыка, танцы и незабываемые эмоции.</p>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+  <!-- МЕСТО -->
+  
+<!-- МЕСТО ПРОВЕДЕНИЯ -->
+
+<section class="section wedding-place">
+
+  <p class="place-subtitle">Как нас найти</p>
+
+  <h2>Место проведения</h2>
+
+  <div class="place-info">
+    <h3>Ресторан МЭЗДАХ</h3>
+
+    <p>
+      Майкоп, Лесная, 1
+    </p>
+
+    <p class="place-note">
+      Будем ждать вас по этому адресу!
+    </p>
+  </div>
+
+  <!-- КАРТА -->
+  
+<div class="map-container">
+  <iframe
+    src="https://yandex.ru/map-widget/v1/?ll=40.105%2C44.609&z=15&pt=40.105%2C44.609%2Cpm2rdm"
+    width="100%"
+    height="350"
+    frameborder="0"
+    allowfullscreen="true"
+    loading="lazy">
+  </iframe>
+
+</div>
+
+
+  </div>
+
+  <!-- КНОПКА МАРШРУТА -->
+  <a
+  href="https://yandex.ru/maps/?rtext=~44.609,40.105&rtt=auto"
+  target="_blank"
+  class="route-button">
+    Построить маршрут →
+
+  </a>
+
+</section>
+
+ <script>
+    const weddingDate = new Date("2027-08-20T15:00:00").getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const distance = weddingDate - now;
+
+      if (distance <= 0) {
+        document.querySelector(".countdown-grid").innerHTML =
+          "Сегодня наш особенный день!";
+        clearInterval(timer);
+        return;
+      }
+
+      const days = Math.floor(distance / 86400000);
+      const hours = Math.floor((distance % 86400000) / 3600000);
+      const minutes = Math.floor((distance % 3600000) / 60000);
+      const seconds = Math.floor((distance % 60000) / 1000);
+
+      document.getElementById("days").textContent = String(days).padStart(2, "0");
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    const timer = setInterval(updateCountdown, 1000);
+  
+    document.addEventListener("DOMContentLoaded", function () {
+    const music = document.getElementById("weddingMusic");
+
+    if (!music) return;
+
+    music.volume = 0.4;
+
+    // Пробуем запустить музыку автоматически
+    music.play().catch(() => {
+        console.log("Браузер ожидает действия пользователя");
+    });
+
+    // Запуск после первого касания экрана
+    document.addEventListener("click", function startMusic() {
+        if (music.paused) {
+            music.play().catch(console.error);
+        }
+    }, { once: true });
+});
+  </script>
+</body>
+</html>
